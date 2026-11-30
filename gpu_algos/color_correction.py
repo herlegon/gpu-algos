@@ -39,7 +39,7 @@ class ColorCorrection(nn.Module):
 
     def forward(self, x: Tensor, ref: Tensor) -> Tensor:
         h, w = x.shape[2:]
-        ref: Tensor = F.interpolate(
+        ref = F.interpolate(
             input=ref,
             size=(h, w),
             mode='bicubic',
